@@ -1,0 +1,177 @@
+@use 'vars' as v;
+@use 'mixins' as m;
+
+body {
+    @extend %text;
+    text-align: left;
+}
+
+.container {
+    max-width: v.$container-width;
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+.header {
+    padding: 38px 0;
+}
+
+.section {
+    &__title {
+        font-family: v.$title-font-family, sans-serif;
+        font-weight: 600;
+        font-size: 48px;
+        line-height: 1.66;
+        color: #000000;
+        letter-spacing: 0.05em;
+        font-weight: 600;
+        margin-bottom: 56px;
+    }
+
+    &__hero-wrapper {
+        padding: 90px 0 45px;
+    }
+
+    &__subtitle {
+        @extend %title-item;
+        margin-bottom: 50px;
+    }
+
+    &__text {
+        @extend %text;
+
+        &:not(:last-child) {
+            margin-bottom: 30px;
+        }
+    }
+
+    &__img {
+        width: 100%;
+        object-fit: cover;
+        margin-bottom: 20px;
+    }
+
+    &__item {
+        padding: 45px 0 45px;
+
+        &:last-child {
+            padding: 45px 0 90px;
+        }
+    }
+}
+
+.footer {
+    padding: 70px 0 30px;
+    background-color: #F4F4F4;
+
+    &__wrapper {
+        @include m.flex(space-between, center);
+        margin-bottom: 30px;
+    }
+
+    &__title {
+        @extend %title-item;
+        font-weight: 400;
+        margin-bottom: 30px;
+    }
+
+    &__contact {
+        display: block;
+        @extend %pretitle;
+
+        &:not(:last-child) {
+            margin-bottom: 15px;
+        }
+    }
+
+    &__social {
+        display: flex;
+        gap: 23px;
+
+
+        &-item {
+            width: 50px;
+            height: 50px;
+            border: 1px solid #565656;
+            @include m.flex(center, center);
+            color: #565656;
+            transition: all .3s ease;
+
+            &:hover {
+                background-color: #565656;
+                color: #fff;
+            }
+        }
+
+        &-link {
+            @include m.flex(center, center);
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &__copyright {
+        display: block;
+        text-align: center;
+        @extend %pretitle;
+        color: #000000;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+    .header {
+        padding: 18px 0;
+        font-size: 33px;
+    }
+
+    .footer {
+        &__wrapper {
+            flex-direction: column;
+            gap: 50px;
+            text-align: center;
+        }
+    }
+
+    img {
+        max-height: 320px;
+    }
+}
+
+@media (max-width: 540px) {
+    img {
+        max-height: 300px;
+    }
+
+    .section {
+        &__title {
+            font-size: 30px;
+            margin-bottom: 40px;
+        }
+
+        &__subtitle {
+            margin-bottom: 40px;
+            font-size: 26px;
+        }
+
+        &__item {
+            padding: 35px 0 35px;
+
+            &:last-child {
+                padding: 35px 0 70px;
+            }
+        }
+
+        &__text {
+            font-size: 16px;
+        }
+    }
+
+    .footer {
+
+        &__title {
+            font-size: 33px;
+        }
+    }
+}
